@@ -28,5 +28,9 @@
   "logistic regression": {
     "pr_auc": 0.06314070075429692,
     "recall_at_10pct": 0.1111111111111111
+  },
+  "gradient boosting": {
+    "pr_auc": 0.0625971197582707,
+    "recall_at_10pct": 0.1111111111111111
   }
 }

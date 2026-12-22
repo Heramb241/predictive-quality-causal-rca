@@ -1,6 +1,7 @@
 import numpy as np
+import pandas as pd
 
-from secom.evaluate import evaluate
+from secom.evaluate import best_boosting, evaluate
 from secom.metrics import bootstrap_interval, recall_at_flag_rate, threshold_for_flag_rate
 
 
@@ -20,3 +21,9 @@ def test_bootstrap_interval_contains_the_estimate_and_survives_rare_failures():
     score = np.linspace(1, 0, 100)
     low, high = bootstrap_interval(recall_at_flag_rate, y, score, n=200)
     assert low <= recall_at_flag_rate(y, score) <= high
+
+
+def test_best_boosting_takes_the_first_boosting_row():
+    table = pd.DataFrame({"model": ["RandomForestClassifier"] + ["HistGradientBoostingClassifier"] * 2,
+                          "params": ["{'max_features': 'sqrt'}", "{'max_iter': 7}", "{'max_iter': 9}"]})
+    assert best_boosting(table)[-1].max_iter == 7

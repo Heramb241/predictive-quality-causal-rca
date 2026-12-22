@@ -13,10 +13,13 @@ from src.simulate import PRESSURE_BEST, PRESSURE_CURVE, simulate, true_pressure_
 CENTER = 600  # bar, the average setting
 
 
-def fit_machine(d, machine):
-    """Defect regression for one machine. bar100 is the pressure in units of 100 bar from CENTER."""
+def fit_machine(d, machine, adjust="humidity + "):
+    """Defect regression for one machine. bar100 is the pressure in units of 100 bar from CENTER.
+
+    adjust="" leaves humidity out, which gives the naive answer for melt temperature.
+    """
     d = d[d["machine"] == machine].assign(bar100=lambda d: (d["pressure"] - CENTER) / 100)
-    return smf.ols("defect ~ humidity + melt_temp + cooling_time + bar100 + I(bar100 ** 2)", d).fit(cov_type="HC1")
+    return smf.ols(f"defect ~ {adjust}melt_temp + cooling_time + bar100 + I(bar100 ** 2)", d).fit(cov_type="HC1")
 
 
 def pressure_effects(d):

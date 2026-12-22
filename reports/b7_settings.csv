@@ -1,0 +1,9 @@
+machine,policy,melt_temp,pressure,defect_rate
+A,today,,,0.2387
+A,naive suggestion,220,635,0.2628
+A,causal suggestion,240,640,0.182
+A,true best,240,630,0.1816
+B,today,,,0.2928
+B,naive suggestion,220,655,0.2604
+B,causal suggestion,240,655,0.1805
+B,true best,240,660,0.1801

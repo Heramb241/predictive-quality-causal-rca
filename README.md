@@ -2,22 +2,53 @@
 
 Part A predicts which semiconductor wafers will fail, using the SECOM data set. Part B shows how to find causes, using a simulated process where the true answer is known.
 
+- [Results](#results)
+- [Limits](#limits)
 - [Part A: predicting failures](#part-a-predicting-failures)
 - [Part B: causes, on a simulated process](#part-b-causes-on-a-simulated-process)
 
+## Results
+
+**Part A, on the SECOM test period (235 wafers, 9 failures):**
+
+| Model | PR-AUC (test) | Recall at 10 % flagged |
+|---|---|---|
+| Always pass | 0.038 | 0 % |
+| Logistic regression | 0.063 | 11 % (1 of 9) |
+| Gradient Boosting | 0.063 | 11 % (1 of 9) |
+| Random Forest (chosen on validation) | 0.069 | 11 % (1 of 9) |
+
+Flagging 10 % of wafers at random would also catch about 1 of 9, so no model is useful yet.
+
+**Part B, effect of +10 °C melt temperature on the defect rate, in percentage points:**
+
+| Method | Estimate | True value |
+|---|---|---|
+| Naive regression | +2.6 | -4.0 |
+| DoWhy backdoor (linear) | -4.7 | -4.0 |
+| Double ML | -4.6 | -4.0 |
+
+The naive answer has the wrong sign. Adjusting for humidity recovers the true direction and roughly the true size.
+
+## Limits
+
+- **Part A gives no physical root cause.** SECOM features are anonymous, so nobody can say what "feature 59" is on the machine.
+- **Part B is simulated.** It proves the method, not a finding about a real plant.
+
 ## Part A: predicting failures
 
-### Result
+### Scores in detail
 
 The model is not good enough to use. On the test period it ranks failures about as well as chance.
 
 | | Validation PR-AUC | Test PR-AUC | Test: failures caught when inspecting the top 10 % |
 |---|---|---|---|
-| Always pass (chance level) | 0.072 | 0.038 | 10 % expected from random picks |
+| Always pass (chance level) | 0.072 | 0.038 | 0 of 9, it flags nothing |
 | Logistic regression | 0.068 | 0.063 | 1 of 9 |
+| Gradient Boosting | 0.103 | 0.063 | 1 of 9 |
 | **Random Forest (chosen on validation)** | **0.119** | **0.069** (95 % interval 0.026 to 0.205) | **1 of 9** (95 % interval 0 to 50 %) |
 
-The test period has only 9 failures in 235 wafers, so every test number is very uncertain. The validation score is optimistic, because the model was the best of 14 candidates there.
+The test period has only 9 failures in 235 wafers, so every test number is very uncertain. The Random Forest's validation score is optimistic, because the model was the best of 14 candidates there.
 
 With the threshold that flags 10 % of validation wafers, the test confusion matrix is:
 
@@ -70,7 +101,7 @@ The more a miss costs, the lower the threshold. On the test period the model nev
 - Split by time: first 70 % of wafers for training, next 15 % for validation, last 15 % for test.
 - Drop features with over 50 % missing values or no variance, fill gaps with the median, scale. All of this is in one scikit-learn `Pipeline`, fitted on training rows only (590 features in, 444 kept).
 - Class imbalance is handled with `class_weight="balanced"`.
-- Models and thresholds are chosen on validation. The test set was scored once and the scores were saved; steps 7 and 8 reuse them.
+- Models and thresholds are chosen on validation. The chosen model was scored on the test set once and the scores were saved; steps 7 and 8 reuse them. Gradient Boosting was scored on it later, only to fill the comparison table. Nothing was chosen from that number.
 
 ### Run Part A
 

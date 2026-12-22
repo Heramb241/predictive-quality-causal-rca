@@ -1,0 +1,4 @@
+test,expected,effect,new_effect,p_value,passed
+placebo_treatment_refuter,effect becomes 0,-0.0467,0.0002,0.9,True
+random_common_cause,effect stays the same,-0.0467,-0.0467,0.94,True
+data_subset_refuter,effect stays the same,-0.0467,-0.0467,0.94,True

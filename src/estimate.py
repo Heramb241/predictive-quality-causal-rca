@@ -38,9 +38,13 @@ def identify(d):
     return model, estimand
 
 
-def linear_regression(d):
+def fit_regression(d):
     model, estimand = identify(d)
-    result = model.estimate_effect(estimand, "backdoor.linear_regression", **PER_10C)
+    return model, estimand, model.estimate_effect(estimand, "backdoor.linear_regression", **PER_10C)
+
+
+def linear_regression(d):
+    _, _, result = fit_regression(d)
     # read the interval from the fitted regression: DoWhy's own method bootstraps for minutes
     low, high = np.asarray(result.estimator.model.conf_int())[1] * 10
     return result.value, low, high

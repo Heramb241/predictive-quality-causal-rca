@@ -1,0 +1,8 @@
+cost_ratio,threshold,val_flagged_share,val_caught,val_cost,val_cost_inspect_none,val_cost_inspect_all,test_flagged_share,test_caught,test_cost,test_cost_inspect_none,test_cost_inspect_all
+1,inf,0.0,0,17,17,235,0.0,0,9,9,235
+2,inf,0.0,0,34,34,235,0.0,0,18,18,235
+5,inf,0.0,0,85,85,235,0.0,0,45,45,235
+10,0.262,0.191,8,135,170,235,0.26,3,121,90,235
+20,0.236,0.379,11,209,340,235,0.438,5,183,180,235
+50,0.136,0.979,17,230,850,235,0.996,9,234,450,235
+100,0.136,0.979,17,230,1700,235,0.996,9,234,900,235

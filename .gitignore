@@ -13,3 +13,4 @@ secrets/
 __pycache__/
 .pytest_cache/
 /models/
+.venv-causal

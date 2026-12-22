@@ -1,0 +1,14 @@
+secom.zip
+.venv
+/data/
+.env
+.env.*
+!.env.example
+/config/
+config.*
+secrets/
+*.pem
+*.key
+.claude/
+__pycache__/
+.pytest_cache/

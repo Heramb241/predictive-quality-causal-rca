@@ -30,8 +30,10 @@ def identify(d):
     d = d.assign(machine=(d["machine"] == "B").astype(int), shift=(d["shift"] == "night").astype(int))
     model = CausalModel(d, treatment="melt_temp", outcome="defect", graph=graph())
     estimand = model.identify_effect(proceed_when_unidentifiable=True)
-    # humidity and moisture are both valid, and DoWhy picks one of them at random
-    estimand.default_backdoor_id = next(k for k, v in estimand.backdoor_variables.items() if v == ["humidity"])
+    # humidity and moisture are both valid, and DoWhy picks one at random in each run
+    if ["humidity"] not in estimand.backdoor_variables.values():
+        raise ValueError("humidity alone does not close the backdoor paths of this graph")
+    estimand.set_backdoor_variables(["humidity"], key="backdoor")
     return model, estimand
 
 

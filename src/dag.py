@@ -27,9 +27,14 @@ def graph():
     return nx.DiGraph(EDGES)
 
 
-def draw(path):
+def draw(path, undirected=()):
+    """Draw the graph; edges in `undirected` get no arrowhead and a dashed orange line."""
     fig, ax = plt.subplots(figsize=(9, 5))
-    nx.draw_networkx_edges(graph(), POSITIONS, ax=ax, node_size=5200, arrowsize=18, width=1.5, edge_color="#666666")
+    directed = [e for e in EDGES if e not in undirected]
+    options = {"ax": ax, "node_size": 5200, "width": 1.5}
+    nx.draw_networkx_edges(graph(), POSITIONS, directed, arrowsize=18, edge_color="#666666", **options)
+    if undirected:
+        nx.draw_networkx_edges(graph(), POSITIONS, list(undirected), arrowstyle="-", arrows=True, style="--", edge_color="#f47230", **options)
     for node, (x, y) in POSITIONS.items():
         color = COLORS.get(node, "#666666")
         label = node.replace("_", " ") + (f"\n({ROLES[node]})" if node in ROLES else "")

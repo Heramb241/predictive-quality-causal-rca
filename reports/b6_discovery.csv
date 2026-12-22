@@ -1,0 +1,5 @@
+parts,correct,no_direction,wrong_direction,missing,invented
+500,0,4,0,4,0
+2000,4,3,0,1,0
+5000,4,3,0,1,0
+20000,5,3,0,0,0

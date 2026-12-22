@@ -69,7 +69,7 @@ The more a miss costs, the lower the threshold. On the test period the model nev
 
 ## Run it
 
-Download SECOM from the UCI Machine Learning Repository and put `secom.data` and `secom_labels.data` in `data/`. The raw data is not committed.
+Download SECOM from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/179/secom) and put `secom.data` and `secom_labels.data` in `data/`. The raw data is not committed.
 
 ```powershell
 python -m venv .venv
@@ -82,3 +82,9 @@ Then run the steps in order with `.venv\Scripts\python -m <module>`:
 `secom.explore`, `secom.data`, `secom.preprocess`, `secom.baselines`, `secom.models`, `secom.evaluate`, `secom.explain`, `secom.cost`
 
 `secom.evaluate` stops if `reports/06_test_scores.csv` exists, so the test set is not used again by accident.
+
+## Data source and citation
+
+M. McCann and A. Johnston. "SECOM," UCI Machine Learning Repository, 2008. [Online]. Available: https://doi.org/10.24432/C54305.
+
+The data comes from <https://archive.ics.uci.edu/dataset/179/secom> and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode). The files in `reports/` are derived from it.

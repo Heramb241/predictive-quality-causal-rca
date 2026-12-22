@@ -36,3 +36,8 @@ def test_regression_adjusts_for_humidity_in_every_run():
             "assert abs(linear_regression(d)[0] - 10 * ols.params['melt_temp']) < 1e-9")
     runs = [subprocess.Popen([sys.executable, "-W", "ignore", "-c", code], env={**os.environ, "PYTHONHASHSEED": seed}) for seed in "12"]
     assert [r.wait() for r in runs] == [0, 0]
+
+
+def test_double_ml_is_repeatable():
+    d = simulate(12_000)  # above 10,000 rows the boosting models subsample at random
+    assert double_ml(d) == double_ml(d)

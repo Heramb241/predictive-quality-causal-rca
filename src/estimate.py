@@ -52,7 +52,7 @@ def linear_regression(d):
 
 def double_ml(d):
     model, estimand = identify(d)
-    nuisance = {"model_y": HistGradientBoostingRegressor(max_iter=50), "model_t": HistGradientBoostingRegressor(max_iter=50)}
+    nuisance = {name: HistGradientBoostingRegressor(max_iter=50, random_state=0) for name in ("model_y", "model_t")}
     result = model.estimate_effect(estimand, "backdoor.econml.dml.LinearDML", **PER_10C, method_params={
         "init_params": {**nuisance, "cv": 3, "random_state": 0}, "fit_params": {}})
     low, high = result.estimator.estimator.effect_interval(T0=0, T1=10)

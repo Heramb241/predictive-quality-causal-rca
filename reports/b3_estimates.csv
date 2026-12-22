@@ -2,4 +2,4 @@ method,effect,low,high,mean_of_20_data_sets,true
 naive,0.0259,0.0172,0.0346,0.031,-0.04
 linear regression,-0.0467,-0.0588,-0.0345,-0.0423,-0.04
 propensity weighting,-0.0485,-0.0647,-0.0326,,-0.04
-double ML,-0.0457,-0.0578,-0.0336,,-0.04
+double ML,-0.0458,-0.0579,-0.0337,,-0.04

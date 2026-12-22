@@ -34,6 +34,7 @@ def identify(d):
     if ["humidity"] not in estimand.backdoor_variables.values():
         raise ValueError("humidity alone does not close the backdoor paths of this graph")
     estimand.set_backdoor_variables(["humidity"], key="backdoor")
+    estimand.default_backdoor_id = "backdoor"
     return model, estimand
 
 

@@ -30,8 +30,9 @@ def test_adjusted_estimates_recover_the_true_effect(parts, method):
 
 def test_regression_adjusts_for_humidity_in_every_run():
     """DoWhy's own choice depends on the hash seed: unpinned, seed 1 gives humidity and seed 2 gives moisture."""
-    code = ("import statsmodels.formula.api as smf; from src.estimate import linear_regression, simulate; d = simulate(5000); "
+    code = ("import statsmodels.formula.api as smf; from src.estimate import identify, linear_regression, simulate; d = simulate(5000); "
             "ols = smf.ols('defect ~ melt_temp + humidity', d).fit(); "
+            "assert identify(d)[1].get_backdoor_variables() == ['humidity']; "
             "assert abs(linear_regression(d)[0] - 10 * ols.params['melt_temp']) < 1e-9")
     runs = [subprocess.Popen([sys.executable, "-W", "ignore", "-c", code], env={**os.environ, "PYTHONHASHSEED": seed}) for seed in "12"]
     assert [r.wait() for r in runs] == [0, 0]

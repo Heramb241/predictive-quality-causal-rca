@@ -1,0 +1,3 @@
+model,pr_auc,recall_at_10pct
+always pass,0.072,0.102
+logistic regression,0.068,0.0
